@@ -26,6 +26,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
   const [hour, setHour] = useState(9);
   const [minute, setMinute] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   // Prevent body scroll and fix overflow when dialog is open
   useEffect(() => {
@@ -63,6 +64,16 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
       };
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
+
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    return () => window.removeEventListener('resize', updateViewport);
+  }, []);
 
   const incrementHour = () => {
     setHour((prev) => (prev >= 23 ? 0 : prev + 1));
@@ -115,12 +126,18 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
     return `${displayHour.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${period}`;
   };
 
+  const dialogBaseClasses =
+    'max-w-[95vw] sm:max-w-[620px] md:max-w-[680px] p-0 gap-0 w-full';
+  const dialogSizeClasses = isDesktop
+    ? 'md:max-h-none overflow-visible'
+    : 'max-h-[85vh] md:max-h-[calc(100vh-4rem)] overflow-y-auto';
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] md:max-w-[800px] max-w-[95vw] p-0 gap-0 overflow-hidden md:max-h-[calc(100vh-4rem)] max-h-[90vh] md:overflow-y-hidden overflow-y-auto w-full">
+      <DialogContent className={`${dialogBaseClasses} ${dialogSizeClasses}`}>
         <DialogHeader className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 md:pb-3 border-b">
             <DialogTitle className="text-xl sm:text-2xl font-heading font-bold flex items-center gap-2">
               <motion.div
@@ -137,9 +154,9 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="px-4 sm:px-6 py-3 md:py-3.5">
+          <div className="px-4 sm:px-5 py-3 md:py-3.5">
             {/* Desktop: Flex Row Layout */}
-            <div className="flex flex-col md:flex-row gap-4 md:gap-5 items-start md:items-start">
+            <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-start w-full">
               {/* Date Picker */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -158,7 +175,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                       selected={date}
                       onSelect={setDate}
                       disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                      className="rounded-md border"
+                      className="rounded-md border shadow-sm w-full max-w-[320px]"
                     />
                   </div>
                   {date && (
@@ -175,7 +192,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
 
               {/* Divider - Only on Desktop */}
               <div className="hidden md:block self-stretch">
-                <Separator orientation="vertical" className="h-auto min-h-[260px]" />
+                <Separator orientation="vertical" className="h-auto min-h-[220px]" />
               </div>
 
               {/* Time Picker */}
@@ -190,7 +207,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                     <Clock className="w-4 h-4 text-primary" />
                     Select Time
                   </Label>
-                  <div className="flex items-center justify-center gap-3 md:gap-4">
+                  <div className="flex items-center justify-center gap-3 md:gap-3.5">
                     {/* Hour Picker */}
                     <div className="flex flex-col items-center">
                       <Label className="text-xs text-muted-foreground mb-1.5">Hour</Label>
@@ -198,7 +215,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 md:h-8 md:w-8 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
+                          className="h-6 w-6 md:h-7 md:w-7 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
                           onClick={incrementHour}
                         >
                           <ChevronUp className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -208,16 +225,16 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                           initial={{ scale: 0.9, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ type: "spring", stiffness: 300 }}
-                          className="w-14 h-14 md:w-16 md:h-16 rounded-lg border-2 border-primary/30 bg-primary/10 flex items-center justify-center shadow-sm"
+                          className="w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 border-primary/30 bg-primary/10 flex items-center justify-center shadow-sm"
                         >
-                          <span className="text-xl md:text-2xl font-bold text-foreground tabular-nums">
+                          <span className="text-lg md:text-xl font-bold text-foreground tabular-nums">
                             {hour.toString().padStart(2, '0')}
                           </span>
                         </motion.div>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 md:h-8 md:w-8 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
+                          className="h-6 w-6 md:h-7 md:w-7 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
                           onClick={decrementHour}
                         >
                           <ChevronDown className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -237,7 +254,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 md:h-8 md:w-8 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
+                          className="h-6 w-6 md:h-7 md:w-7 rounded-md hover:bg-primary/10 active:bg-primary/20 transition-all"
                           onClick={incrementMinute}
                         >
                           <ChevronUp className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -247,9 +264,9 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
                           initial={{ scale: 0.9, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ type: "spring", stiffness: 300 }}
-                          className="w-14 h-14 md:w-16 md:h-16 rounded-lg border-2 border-primary/30 bg-primary/10 flex items-center justify-center shadow-sm"
+                          className="w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 border-primary/30 bg-primary/10 flex items-center justify-center shadow-sm"
                         >
-                          <span className="text-xl md:text-2xl font-bold text-foreground tabular-nums">
+                          <span className="text-lg md:text-xl font-bold text-foreground tabular-nums">
                             {minute.toString().padStart(2, '0')}
                           </span>
                         </motion.div>

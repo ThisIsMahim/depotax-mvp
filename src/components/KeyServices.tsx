@@ -2,8 +2,12 @@ import { Building2, Users, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 const KeyServices = () => {
+  const navigate = useNavigate();
+  const goToDeveloperHire = () => navigate('/developerhire');
+
   const services = [
     {
       icon: Building2,
@@ -81,7 +85,7 @@ const KeyServices = () => {
                       </li>
                     ))}
                   </ul>
-                  <Button variant="outline" className="w-full group mt-auto">
+                  <Button variant="outline" className="w-full group mt-auto" onClick={goToDeveloperHire}>
                     Learn More
                     <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                   </Button>

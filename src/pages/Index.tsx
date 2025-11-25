@@ -12,10 +12,15 @@ import Affiliations from '@/components/Affiliations';
 import TeamSection from '@/components/TeamSection';
 import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
+import { useEffect } from 'react';
 
 const Index = () => {
   useSmoothScroll();
 
+  useEffect(() => {
+    // Ensure scroll to top happens on first render (page load)
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
   return (
     <div className="min-h-screen">
       <Header />

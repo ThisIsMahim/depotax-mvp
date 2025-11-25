@@ -20,6 +20,8 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">
+      {/* Top Gradient Overlay to keep logo readable */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#FAF3F3]/50 via-[#FAF3F3]/20 to-transparent z-10" />
       {/* Background Carousel */}
       {slides.map((slide, index) => (
         <div
@@ -38,7 +40,7 @@ const HeroSection = () => {
       ))}
 
       {/* Content */}
-      <div className="relative h-full flex items-center">
+      <div className="relative z-20 h-full flex items-center">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <motion.h1

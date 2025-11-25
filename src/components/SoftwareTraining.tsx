@@ -2,8 +2,11 @@ import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import teamCollab from '@/assets/team-collab.jpg';
+import { useNavigate } from 'react-router-dom';
 
 const SoftwareTraining = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -51,7 +54,7 @@ const SoftwareTraining = () => {
               </div>
             </div>
 
-            <Button size="lg" className="shadow-elegant">
+            <Button size="lg" className="shadow-elegant" onClick={() => navigate('/developerhire')}>
               Learn More About Training
             </Button>
           </motion.div>

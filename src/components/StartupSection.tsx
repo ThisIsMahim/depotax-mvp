@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import startupSupport from '@/assets/startup-support.jpg';
+import { useNavigate } from 'react-router-dom';
 
 const StartupSection = () => {
   const benefits = [
@@ -12,6 +13,8 @@ const StartupSection = () => {
     'Accounting system setup',
     'Ongoing support and mentorship',
   ];
+  const navigate = useNavigate();
+  const goToDeveloperHire = () => navigate('/developerhire');
 
   return (
     <section className="py-24 bg-secondary/30">
@@ -57,7 +60,7 @@ const StartupSection = () => {
               ))}
             </ul>
 
-            <Button size="lg" className="shadow-elegant">
+            <Button onClick={goToDeveloperHire} size="lg" className="shadow-elegant">
               Explore Startup Packages
             </Button>
           </motion.div>
