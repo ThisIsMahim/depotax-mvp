@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Linkedin, Twitter, Facebook } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const TeamSection = () => {
   const team = [
@@ -22,13 +23,13 @@ const TeamSection = () => {
 
   return (
     <section id="team" className="py-24 bg-background">
-      <div className="container mx-auto px-4">
+      <div className="container flex flex-col items-center gap-10 mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-16 space-y-6"
         >
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">
             Our <span className="text-gradient">Team</span>
@@ -38,7 +39,7 @@ const TeamSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-10 lg:gap-16 max-w-6xl mx-auto">
           {team.map((member, index) => (
             <motion.div
               key={member.name}
@@ -67,7 +68,7 @@ const TeamSection = () => {
               
               <div className="flex items-center justify-center gap-4">
                 <motion.a
-                  href="#"
+                  href="/developerhire"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-11 h-11 rounded-full bg-gradient-to-br from-secondary/60 to-secondary/40 backdrop-blur-sm flex items-center justify-center hover:bg-gradient-to-br hover:from-primary hover:to-primary/80 hover:text-white hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 border border-border/50 hover:border-primary/50"
@@ -76,7 +77,7 @@ const TeamSection = () => {
                   <Linkedin className="w-5 h-5" />
                 </motion.a>
                 <motion.a
-                  href="#"
+                  href="/developerhire"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-11 h-11 rounded-full bg-gradient-to-br from-secondary/60 to-secondary/40 backdrop-blur-sm flex items-center justify-center hover:bg-gradient-to-br hover:from-primary hover:to-primary/80 hover:text-white hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 border border-border/50 hover:border-primary/50"
@@ -85,7 +86,7 @@ const TeamSection = () => {
                   <Twitter className="w-5 h-5" />
                 </motion.a>
                 <motion.a
-                  href="#"
+                  href="/developerhire"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-11 h-11 rounded-full bg-gradient-to-br from-secondary/60 to-secondary/40 backdrop-blur-sm flex items-center justify-center hover:bg-gradient-to-br hover:from-primary hover:to-primary/80 hover:text-white hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 border border-border/50 hover:border-primary/50"
@@ -97,6 +98,12 @@ const TeamSection = () => {
             </motion.div>
           ))}
         </div>
+        <Link
+            to="/developerhire"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:bg-primary/90"
+          >
+            See all
+          </Link>
       </div>
     </section>
   );
